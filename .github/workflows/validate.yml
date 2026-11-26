@@ -1,0 +1,60 @@
+name: Validate YAML and deploy documentation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache: false
+      - name: Install documentation dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Lint YAML
+        run: python -m yamllint .
+      - name: Test examples
+        run: python -m unittest discover -s tests -v
+      - name: Install actionlint
+        run: go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+      - name: Validate GitHub workflows
+        run: |
+          "$(go env GOPATH)/bin/actionlint" -shellcheck= -pyflakes= \
+            .github/workflows/validate.yml \
+            examples/github/basic-ci.yaml \
+            examples/github/python-ci.yml \
+            examples/github/manual-report.yaml \
+            examples/projects/python-app/ci.yml
+      - name: Build website
+        run: python -m mkdocs build --strict
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

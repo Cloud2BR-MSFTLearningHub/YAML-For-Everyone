@@ -1,0 +1,10 @@
+service:
+  name: inventory
+  port: 8080
+  enabled: true
+  tags:
+    - internal
+    - learning
+  metadata:
+    owner: platform
+    version: '1.0'

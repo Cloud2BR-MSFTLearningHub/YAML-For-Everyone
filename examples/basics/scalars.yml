@@ -1,0 +1,11 @@
+quoted_version: '1.0'
+quoted_identifier: '00123'
+enabled: true
+replicas: 2
+optional: null
+literal: |
+  first line
+  second line
+folded: >
+  first line
+  second line

@@ -1,0 +1,14 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sample-settings
+data:
+  APP_MODE: learning
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sample-labels
+data:
+  TEAM: platform

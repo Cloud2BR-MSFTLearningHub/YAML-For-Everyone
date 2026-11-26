@@ -1,0 +1,70 @@
+site_name: YAML for Everyone
+site_description: Practical YAML and GitHub Actions lessons, examples, and labs.
+site_url: https://cloud2br-msftlearninghub.github.io/YAML-For-Everyone/
+repo_url: https://github.com/Cloud2BR-MSFTLearningHub/YAML-For-Everyone
+repo_name: Cloud2BR-MSFTLearningHub/YAML-For-Everyone
+edit_uri: edit/main/docs/
+use_directory_urls: false
+theme:
+  name: material
+  font: false
+  palette:
+    - scheme: default
+      primary: custom
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark theme
+    - scheme: slate
+      primary: custom
+      accent: blue
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light theme
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - content.action.edit
+    - search.suggest
+    - search.highlight
+extra_css:
+  - styles.css
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight
+  - pymdownx.superfences
+nav:
+  - Start:
+      - Welcome: index.md
+      - Getting started: getting-started.md
+      - Learning paths: learning-paths.md
+  - Learn YAML:
+      - Syntax and structure: syntax.md
+      - Values and multiline strings: scalars.md
+      - Advanced YAML: advanced.md
+      - Validation and schemas: validation.md
+  - GitHub:
+      - GitHub Actions: github-actions.md
+      - Workflows in depth: github-workflows.md
+      - GitHub configuration files: github-configuration.md
+      - Security: security.md
+  - Practice:
+      - Labs and solutions: labs.md
+      - Example catalog: examples.md
+  - Reference:
+      - Cheat sheet: cheat-sheet.md
+      - Troubleshooting: troubleshooting.md
+      - Official resources: resources.md
+      - Maintenance: maintaining.md

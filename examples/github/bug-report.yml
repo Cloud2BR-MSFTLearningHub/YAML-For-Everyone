@@ -1,0 +1,11 @@
+name: Bug report
+description: Report a reproducible problem
+title: '[Bug]: '
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Explain what happened and what you expected.
+    validations:
+      required: true
