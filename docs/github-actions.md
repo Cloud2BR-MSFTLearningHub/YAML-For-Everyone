@@ -68,8 +68,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
@@ -81,6 +81,10 @@ command. Jobs start in a fresh runner, and steps in the same job share its
 workspace. The version tags above keep the example readable; for stronger
 supply-chain protection, pin third-party and GitHub actions to reviewed full
 commit SHAs and maintain those pins.
+
+These action versions use Node 24. GitHub-hosted runners are maintained by
+GitHub; if you use self-hosted runners, check each action's README for its
+minimum runner version and platform support before upgrading.
 
 ## Where to go next
 

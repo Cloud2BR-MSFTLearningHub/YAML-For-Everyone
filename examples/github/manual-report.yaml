@@ -26,7 +26,7 @@ jobs:
         run: |
           printf 'Selected target: %s\n' "$TARGET" > report.txt
           printf 'target=%s\n' "$TARGET" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: example-report
           path: report.txt
@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: example-report
       - name: Show the report and job output
