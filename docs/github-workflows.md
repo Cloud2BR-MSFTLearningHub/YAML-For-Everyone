@@ -22,8 +22,17 @@ tag pushes. Skipped required workflows can leave checks pending: design branch
 protection with filtering in mind. See the official
 [workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
 
-Scheduled runs use UTC cron syntax and run on the default branch; GitHub may
-delay scheduled jobs, and a schedule is not an exact-time guarantee.
+Scheduled runs use UTC by default, or an optional IANA `timezone` alongside
+the cron expression. They run on the default branch; GitHub may delay
+scheduled jobs, and a schedule is not an exact-time guarantee. See the
+[schedule event documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+```yaml
+on:
+  schedule:
+    - cron: '0 9 * * 1-5'
+      timezone: America/New_York
+```
 
 ## Jobs, dependencies, and matrices
 
