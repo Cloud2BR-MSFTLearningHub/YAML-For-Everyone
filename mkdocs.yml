@@ -33,7 +33,10 @@ theme:
     - search.suggest
     - search.highlight
 extra_css:
+  - assets/css/translation.css
   - styles.css
+extra_javascript:
+  - assets/js/translation.js
 extra:
   generator: false
 markdown_extensions:
